@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c10">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; object-src 'none'; frame-src 'none'">
+  <title>Try Netool + ProofVisor in 2 Minutes. ProofVisor</title>
+  <meta name="description" content="Quick, friendly guide to reproducing the Netool + ProofVisor integration: try in your browser in 60 seconds or run the local live MCP proxy in 2 commands.">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../site-rules.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="icon" type="image/png" href="../../logo.png">
+  <meta property="og:title" content="Try Netool + ProofVisor in 2 Minutes">
+  <meta property="og:description" content="Run a Netool audit, enforce live robots.txt and llms.txt rules on agent traffic, and verify the signed receipt offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://proofvisor.com/site-rules/guide/">
+  <meta property="og:image" content="https://proofvisor.com/social-preview.png">
+</head>
+<body class="sr-page">
+
+  <nav aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../"><img src="../../logo.png" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:8px">ProofVisor</a>
+      <div class="nav-links">
+        <a class="nav-hide-mobile" href="../../">Home</a>
+        <a href="../../demo/">Demo</a>
+        <a href="../../verify/">Verify</a>
+        <a href="../">Site Rules</a>
+        <a aria-current="page" href="./">Guide</a>
+        <a class="nav-cta" href="../../app/">Console</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="ng-shell">
+    <header class="ng-hero">
+      <p class="eyebrow">Quick-Start Guide &middot; Netool + ProofVisor</p>
+      <h1>Try Netool + ProofVisor in 2 minutes</h1>
+      <p class="ng-lead">
+        Run a <a href="https://netyon.co.il/netool/" target="_blank" rel="noopener noreferrer">Netool</a>
+        audit on any website, enforce its live <code>robots.txt</code> and <code>llms.txt</code> rules
+        on agent traffic, and verify the signed proof offline.
+      </p>
+      <div class="sr-hero-actions">
+        <a class="sr-btn sr-btn-primary sr-btn-lg" href="../">Try in Browser (60 sec)</a>
+        <a class="sr-btn sr-btn-secondary" href="#local">Run Locally (2 commands)</a>
+      </div>
+    </header>
+
+    <section class="ng-card" id="browser">
+      <div class="ng-card-head">
+        <h2>Option 1: Try in your browser</h2>
+        <span class="ng-badge">60 sec &middot; No install</span>
+      </div>
+      <p>Fastest way to see the full flow with zero setup and no account.</p>
+      <ol class="ng-steps">
+        <li>Open the <a href="../">Site Rules Playground</a>.</li>
+        <li>Drop a JSON export from the <a href="https://chromewebstore.google.com/detail/netool-%E2%80%93-website-experien/omiickfpmmiophmkobfnomibdlbhabgf" target="_blank" rel="noopener noreferrer">Netool Chrome extension</a> into Step 1, or click <strong>Load sample Netool JSON</strong>.</li>
+        <li>Click <strong>Run Deep Scan</strong>, then click <strong>Test Governed Action &amp; Seal Receipt</strong>.</li>
+        <li>Click <strong>Simulate 1-Byte Tamper</strong> (or <strong>Open in Verifier</strong>) to watch any single-byte edit fail verification.</li>
+      </ol>
+      <p class="ng-note">
+        Browser mode fetches live site rules and signs with a sandbox demo key. Use Option 2 below
+        for real local MCP traffic and your own Ed25519 key.
+      </p>
+    </section>
+
+    <section class="ng-card" id="local">
+      <div class="ng-card-head">
+        <h2>Option 2: Run the live local MCP proxy</h2>
+        <span class="ng-badge">2 commands &middot; Real traffic</span>
+      </div>
+      <p>Proves real fail-closed traffic blocking on your own machine with your own signing key.</p>
+
+      <ol class="ng-steps">
+        <li>
+          <strong>Install ProofVisor</strong> (macOS / Linux; <a href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Windows downloads</a>):
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">Install</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-install">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-install">curl -fsSL https://proofvisor.com/install.sh | sh</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Run the live MCP proxy proof</strong> against any public site:
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">Run live proxy proof</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-test-proxy">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-test-proxy">pvctl site-rules --no-open --test-proxy docs.stripe.com</code></pre>
+          </div>
+          <ul class="ng-outcomes">
+            <li><span class="ng-tag-ok">ALLOWED:</span> <code>fetch_page</code> is forwarded to upstream (HTTP 200).</li>
+            <li><span class="ng-tag-block">BLOCKED:</span> <code>submit_form</code> is stopped at the proxy (upstream sees <code>read +1, write +0</code>).</li>
+            <li><span class="ng-tag-ok">SEALED:</span> Ed25519 receipt saved to <code>~/.proofvisor/site-rules/last-proxy-receipt.json</code> and verified.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Use with the Netool Chrome extension (auto-import):</strong>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">Launch local dashboard + ~/Downloads watcher</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-start-local">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-start-local">pvctl site-rules</code></pre>
+          </div>
+          Export any site audit as JSON from Netool into <code>~/Downloads</code>. ProofVisor
+          auto-imports and hashes it within 2 seconds. In the dashboard that opens, click
+          <strong>Run Live Proxied Traffic (/mcp) &amp; Seal Receipt</strong>, then
+          <strong>Open in Verifier</strong>.
+        </li>
+      </ol>
+    </section>
+
+    <section class="ng-card" id="verify">
+      <div class="ng-card-head">
+        <h2>Verify offline &amp; test tampering</h2>
+        <span class="ng-badge">30 sec &middot; No network</span>
+      </div>
+      <p>
+        Drop the receipt JSON and public key into <a href="../../verify/">proofvisor.com/verify/</a>
+        and click <strong>Simulate 1-byte tamper</strong>, or run the same check offline in your terminal:
+      </p>
+      <div class="sr-code-wrap">
+        <div class="sr-code-head">
+          <span class="sr-code-label">Offline verify + 1-byte tamper check + HTML report</span>
+          <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-verify">Copy</button>
+        </div>
+        <pre class="sr-code"><code id="cmd-verify"># 0. Get your 64-hex public key (from the banner or running gateway)
+TOKEN="$(cat ~/.proofvisor/site-rules/operator.token)"
+PUBKEY="$(curl -fsS -H "Authorization: Bearer ${TOKEN}" \
+  http://127.0.0.1:8484/api/v1/dashboard/site-rules | jq -r '.public_key_hex')"
+
+# 1. Verify signature and archived robots.txt / llms.txt hashes offline (exits 0)
+pvctl receipt-verify --odis --public-key-hex "${PUBKEY}" \
+  --site-rules-store ~/.proofvisor/site-rules/store \
+  ~/.proofvisor/site-rules/last-proxy-receipt.json
+
+# 2. Flip 1 byte and confirm verification rejects it (exits 1)
+sed 's/Policy Blocked/Policy Blockee/' \
+  ~/.proofvisor/site-rules/last-proxy-receipt.json &gt; /tmp/tampered.json
+pvctl receipt-verify --odis --public-key-hex "${PUBKEY}" \
+  /tmp/tampered.json || echo "Tamper caught"
+rm -f /tmp/tampered.json
+
+# 3. Export a shareable HTML audit dossier
+pvctl receipt-report ~/.proofvisor/site-rules/last-proxy-receipt.json \
+  --public-key-hex "${PUBKEY}" --output netool-proofvisor-dossier.html</code></pre>
+      </div>
+    </section>
+
+    <section class="ng-more" aria-label="Optional advanced setups">
+      <p class="ng-more-title">Optional details (click to expand)</p>
+
+      <details class="ng-details" id="real-mcp">
+        <summary>Route Playwright MCP, Claude, or custom MCP clients</summary>
+        <div class="ng-details-body">
+          <p>Point ProofVisor at any Streamable HTTP MCP server, then connect your MCP client to <code>http://127.0.0.1:8484/mcp</code>:</p>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">Playwright MCP + ProofVisor gateway</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-pw-mcp">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-pw-mcp"># Terminal 1: upstream MCP server
+npx @playwright/mcp@latest --port 8931
+
+# Terminal 2: ProofVisor proxy in front of it
+pvctl site-rules --mcp-upstream http://127.0.0.1:8931/mcp</code></pre>
+          </div>
+          <p>Or test a live MCP session directly with <code>curl</code> (ProofVisor handles <code>initialize</code> and <code>DELETE /mcp</code> to seal the receipt, and forwards approved <code>tools/call</code> calls upstream):</p>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">4-step curl MCP session</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-mcp-curl">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-mcp-curl">SID="$(curl -fsS -D - -o /dev/null -X POST http://127.0.0.1:8484/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl-demo","version":"1.0"}}}' \
+  | awk 'tolower($1)=="mcp-session-id:" {gsub(/\r/,""); print $2}')"
+
+curl -fsS -X POST http://127.0.0.1:8484/mcp -H 'Content-Type: application/json' -H "MCP-Session-Id: ${SID}" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"fetch_page","arguments":{"url":"https://docs.stripe.com/"}}}'
+
+curl -sS -X POST http://127.0.0.1:8484/mcp -H 'Content-Type: application/json' -H "MCP-Session-Id: ${SID}" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"submit_form","arguments":{"url":"https://docs.stripe.com/contact","fields":{"note":"demo"}}}}'
+
+curl -fsS -X DELETE http://127.0.0.1:8484/mcp -H "MCP-Session-Id: ${SID}" | jq '.receipt' &gt; mcp-session-receipt.json</code></pre>
+          </div>
+          <p class="ng-note">Useful flags: <code>--port 9494</code>, <code>--no-open</code>, <code>--mcp-upstream &lt;URL&gt;</code>, <code>--no-demo-upstream</code>, <code>--test-proxy [DOMAIN]</code>.</p>
+        </div>
+      </details>
+
+      <details class="ng-details" id="extension-handoff">
+        <summary>1-click Chrome extension handoff &amp; Admin HTTP API</summary>
+        <div class="ng-details-body">
+          <p><strong>URL fragment (zero server upload, up to 512 KiB encoded):</strong></p>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">JavaScript: #netool=&lt;base64url&gt;</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-hash-handoff">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-hash-handoff">const bytes = new TextEncoder().encode(JSON.stringify(netoolReport));
+let bin = "";
+for (const b of bytes) bin += String.fromCharCode(b);
+const b64url = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+window.open(`https://proofvisor.com/site-rules/#netool=${b64url}`, "_blank", "noopener");</code></pre>
+          </div>
+
+          <p><strong><code>window.postMessage</code> (up to 2 MiB):</strong> wait for <code>proofvisor:netool-ready</code>, then post the report:</p>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">JavaScript: postMessage handoff</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-postmessage">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-postmessage">const w = window.open("https://proofvisor.com/site-rules/", "_blank");
+window.addEventListener("message", function onMsg(ev) {
+  if (ev.origin !== "https://proofvisor.com" || !ev.data) return;
+  if (ev.data.type === "proofvisor:netool-ready") {
+    w.postMessage({ type: "proofvisor:netool-audit", fileName: "netool-audit.json", payload: netoolReport }, "https://proofvisor.com");
+  } else if (ev.data.type === "proofvisor:netool-audit-ack") {
+    window.removeEventListener("message", onMsg);
+    // { type: "proofvisor:netool-audit-ack", ok: true, domain: "...", evidence_ref: "netool:&lt;sha256&gt;" }
+    console.log("Attached:", ev.data);
+  }
+});</code></pre>
+          </div>
+
+          <p><strong>Local Admin HTTP API (for CI or scripts):</strong></p>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">curl: attach evidence + deep-scan + seal</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-api">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-api">TOKEN="$(cat ~/.proofvisor/site-rules/operator.token)"
+DOMAIN="docs.stripe.com"
+
+# Skip step 1 if ~/Downloads auto-import already ingested the file
+curl -fsS -X POST "http://127.0.0.1:8484/admin/v1/site-rules/domains/${DOMAIN}/evidence" \
+  -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" \
+  -d "$(jq -n --arg d "$DOMAIN" --slurpfile r ~/Downloads/netool-smoke-stripe.json \
+    '{kind:"netool", label:("Netool audit (" + $d + ")"), source_url:("https://" + $d), report:$r[0]}')"
+
+curl -fsS -X POST "http://127.0.0.1:8484/admin/v1/site-rules/domains/${DOMAIN}/deep-scan" \
+  -H "Authorization: Bearer ${TOKEN}"
+
+curl -fsS -X POST "http://127.0.0.1:8484/admin/v1/site-rules/domains/${DOMAIN}/test-and-seal" \
+  -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" \
+  -d '{}' | jq '.receipt' &gt; sealed-receipt.json</code></pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="ng-details" id="watcher-test">
+        <summary><span>Test <code>~/Downloads</code> auto-import without Chrome</span></summary>
+        <div class="ng-details-body">
+          <p>Drop a tiny Netool JSON into <code>~/Downloads</code> while <code>pvctl site-rules</code> is running (override folder with <code>PV_NETOOL_WATCH_DIR</code>):</p>
+          <div class="sr-code-wrap">
+            <div class="sr-code-head">
+              <span class="sr-code-label">Drop sample Netool JSON + check watcher status</span>
+              <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" data-copy-target="cmd-sample-netool">Copy</button>
+            </div>
+            <pre class="sr-code"><code id="cmd-sample-netool">cat &gt; ~/Downloads/netool-smoke-stripe.json &lt;&lt;'EOF'
+{"generator":"Netool v0.3.4","url":"https://docs.stripe.com/","scores":{"human":{"score":96},"agent":{"score":88}},"results":[{"id":"robots-txt","status":"pass","layers":["agent"],"title":"robots.txt present"}]}
+EOF
+curl -fsS -H "Authorization: Bearer $(cat ~/.proofvisor/site-rules/operator.token)" \
+  http://127.0.0.1:8484/api/v1/dashboard/site-rules | jq '.netool_watcher'</code></pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="ng-details" id="troubleshooting">
+        <summary>Quick troubleshooting</summary>
+        <div class="ng-details-body">
+          <ul>
+            <li><strong><code>pvctl: command not found</code>:</strong> run <code>export PATH="$HOME/.local/bin:$PATH"</code> or open a new terminal.</li>
+            <li><strong>Port <code>8484</code> busy:</strong> run <code>pvctl site-rules --port 9494</code>.</li>
+            <li><strong><code>robots.txt hash: unknown</code>:</strong> cold DNS exceeded 5s; re-run once warm or raise <code>fetch_timeout_ms</code> in <code>~/.proofvisor/site-rules/proofvisor.toml</code>.</li>
+            <li><strong><code>~/Downloads</code> file not imported:</strong> make sure it is a regular <code>.json</code> file (not a symlink, under 2 MiB) saved after startup (or within 60s before).</li>
+            <li><strong>Windows / PowerShell:</strong> use <code>pvctl.exe site-rules --test-proxy docs.stripe.com</code>; watcher defaults to <code>%USERPROFILE%\Downloads</code>.</li>
+            <li><strong>Key mismatch in Verifier:</strong> match hosted sandbox receipts with the sandbox demo key, and local receipts with your local key from <code>pvctl site-rules</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <footer class="ng-footer-links">
+      <a href="../">Site Rules Playground</a>
+      <span>|</span>
+      <a href="../../verify/">Offline Verifier</a>
+      <span>|</span>
+      <a href="../../app/#/site-rules">Hosted Console</a>
+      <span>|</span>
+      <a href="https://netyon.co.il/netool/" target="_blank" rel="noopener noreferrer">Netool</a>
+      <span>|</span>
+      <a href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases</a>
+    </footer>
+  </main>
+
+  <script src="guide.js" defer></script>
+</body>
+</html>

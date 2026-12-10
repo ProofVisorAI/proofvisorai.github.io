@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c10">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.proofvisor.com; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; object-src 'none'; frame-src 'none'">
+  <title>Site Rules &amp; Netool Playground. ProofVisor</title>
+  <meta name="description" content="Drop a Netool scan report, inspect live robots.txt and llms.txt rules, test governed read and write actions, seal a cryptographic receipt, and verify it in one click. No account, no install.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="site-rules.css">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <meta property="og:title" content="ProofVisor x Netool Site Rules Playground">
+  <meta property="og:description" content="Attach Netool evidence, scan robots.txt and llms.txt, test governed agent actions, and seal a verifiable receipt in 3 clicks. Zero login, zero install.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://proofvisor.com/site-rules/">
+  <meta property="og:image" content="https://proofvisor.com/social-preview.png">
+</head>
+<body class="sr-page">
+
+  <nav aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../"><img src="../logo.png" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:8px">ProofVisor</a>
+      <div class="nav-links">
+        <a class="nav-hide-mobile" href="../">Home</a>
+        <a href="../demo/">Demo</a>
+        <a href="../verify/">Verify</a>
+        <a aria-current="page" href="./">Site Rules</a>
+        <a class="nav-hide-mobile" href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases</a>
+        <a class="nav-cta" href="../app/">Console</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="sr-shell">
+    <section class="sr-hero">
+      <p class="eyebrow">Site Rules x Netool</p>
+      <h1>Test Site Rules &amp; seal a verifiable receipt</h1>
+      <p class="lead">
+        Drop a Netool scan report or enter any public domain. Inspect its live
+        <code>robots.txt</code> and <code>llms.txt</code> rules, test governed read
+        and write actions, seal a cryptographically signed receipt, and verify it
+        in one click. No account and no install required.
+      </p>
+      <div class="sr-hero-actions">
+        <button type="button" class="sr-btn sr-btn-primary sr-btn-lg" id="sr-run-demo">Run 1-Click Demo (docs.stripe.com)</button>
+        <button type="button" class="sr-btn sr-btn-secondary" id="sr-copy-demo-link">Copy Shareable Demo Link</button>
+        <a class="sr-btn sr-btn-secondary" href="guide/">Full Reproduction Guide</a>
+      </div>
+      <ul class="sr-trust-strip" role="list">
+        <li><b>No account</b> Works immediately in your browser with live policy fetches and signed receipts.</li>
+        <li><b>Tamper-evident proof</b> Cryptographically binds live site rules and attached Netool evidence.</li>
+        <li><b>Hosted sandbox vs. local gateway</b> This page runs live policy scans and sandbox signing without install; run <code>pvctl site-rules</code> locally to govern live agent tool calls with fail-closed blocking and your own signing key.</li>
+      </ul>
+    </section>
+
+    <div class="sr-steps">
+      <section class="sr-card" id="step-1">
+        <div class="sr-card-head">
+          <span class="sr-step-num">1</span>
+          <div>
+            <h2>Attach Netool scan report or choose a domain</h2>
+            <p class="sr-sub">Drop a Netool JSON export to bind its integrity hash into the sealed receipt, or start with a sample.</p>
+          </div>
+        </div>
+
+        <div class="sr-dropzone" id="sr-dropzone" tabindex="0" role="button" aria-label="Drop Netool JSON file or click to browse">
+          <input type="file" id="sr-file-input" accept=".json,application/json" hidden>
+          <div class="sr-drop-title">Drop a Netool JSON file here, or click to choose a file</div>
+          <div class="sr-drop-hint">Parsed locally in your browser. Supports direct 1-click handoff from Netool.</div>
+        </div>
+
+        <div class="sr-quick-row">
+          <button type="button" class="sr-btn sr-btn-secondary" id="sr-load-sample">Load sample Netool scan (docs.stripe.com)</button>
+          <button type="button" class="sr-btn sr-btn-ghost" id="sr-clear-netool" hidden>Clear Netool file</button>
+        </div>
+
+        <details class="sr-howto">
+          <summary>How to reproduce with your own Netool Chrome extension</summary>
+          <ol class="sr-howto-list">
+            <li>Install or open the <a href="https://chromewebstore.google.com/detail/netool-%E2%80%93-website-experien/omiickfpmmiophmkobfnomibdlbhabgf" target="_blank" rel="noopener noreferrer">Netool Chrome extension</a> on any public webpage.</li>
+            <li>Click <strong>Export JSON</strong> inside Netool.</li>
+            <li>Drag the exported <code>.json</code> file into the dropzone above (or run <code>pvctl site-rules</code> locally to auto-ingest exports from <code>~/Downloads</code>).</li>
+          </ol>
+        </details>
+
+        <div class="sr-evidence-badge" id="sr-evidence-banner" hidden></div>
+
+        <div class="sr-field-row">
+          <label class="sr-label" for="sr-domain-input">Target domain</label>
+          <div class="sr-input-group">
+            <input type="text" id="sr-domain-input" class="sr-input" value="docs.stripe.com" placeholder="docs.stripe.com" autocomplete="off" spellcheck="false">
+            <button type="button" class="sr-btn sr-btn-primary" id="sr-scan-btn">Run Deep Scan</button>
+          </div>
+          <div class="sr-preset-row">
+            <span class="sr-preset-label">Try another domain:</span>
+            <button type="button" class="sr-preset-chip" data-preset-domain="docs.stripe.com">docs.stripe.com</button>
+            <button type="button" class="sr-preset-chip" data-preset-domain="netyon.co.il">netyon.co.il</button>
+            <button type="button" class="sr-preset-chip" data-preset-domain="github.com">github.com</button>
+          </div>
+        </div>
+        <div class="sr-status" id="sr-scan-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="sr-card" id="step-2">
+        <div class="sr-card-head">
+          <span class="sr-step-num">2</span>
+          <div>
+            <h2>Live Site Rules snapshot</h2>
+            <p class="sr-sub">Fetched <code>robots.txt</code> and <code>llms.txt</code> directives with their SHA-256 content hashes.</p>
+          </div>
+        </div>
+
+        <div id="sr-scan-empty" class="sr-empty">
+          Click <strong>Run Deep Scan</strong> above to fetch live <code>robots.txt</code> and <code>llms.txt</code> rules for the target domain.
+        </div>
+
+        <div id="sr-scan-result" hidden>
+          <div class="sr-meta-bar" id="sr-scan-meta"></div>
+          <div class="sr-grid-2">
+            <div class="sr-mini-card">
+              <div class="sr-mini-label">robots.txt</div>
+              <div class="sr-mini-val" id="sr-robots-status">-</div>
+              <div class="sr-mono sr-hash" id="sr-robots-hash">-</div>
+            </div>
+            <div class="sr-mini-card">
+              <div class="sr-mini-label">llms.txt</div>
+              <div class="sr-mini-val" id="sr-llms-status">-</div>
+              <div class="sr-mono sr-hash" id="sr-llms-hash">-</div>
+            </div>
+          </div>
+          <div class="sr-rules-summary" id="sr-rules-summary"></div>
+        </div>
+      </section>
+
+      <section class="sr-card" id="step-3">
+        <div class="sr-card-head">
+          <span class="sr-step-num">3</span>
+          <div>
+            <h2>Test governed action &amp; seal signed receipt</h2>
+            <p class="sr-sub">Runs a governed read and a governed write against the domain's rules and seals both decisions into a signed receipt.</p>
+          </div>
+        </div>
+
+        <div class="sr-grid-2 sr-path-inputs">
+          <div>
+            <label class="sr-label" for="sr-read-path">Governed read path</label>
+            <input type="text" id="sr-read-path" class="sr-input sr-mono" value="/" placeholder="/">
+          </div>
+          <div>
+            <label class="sr-label" for="sr-write-path">Governed write path</label>
+            <input type="text" id="sr-write-path" class="sr-input sr-mono" value="/contact" placeholder="/contact">
+          </div>
+        </div>
+
+        <div class="sr-seal-actions">
+          <button type="button" class="sr-btn sr-btn-primary sr-btn-lg" id="sr-seal-btn">Test Governed Action &amp; Seal Receipt</button>
+          <span class="sr-sandbox-pill">Sandbox Demo Key (not production)</span>
+        </div>
+        <div class="sr-status" id="sr-seal-status" role="status" aria-live="polite"></div>
+
+        <div id="sr-seal-result" hidden>
+          <div class="sr-outcomes" id="sr-outcomes"></div>
+
+          <dl class="sr-details" id="sr-receipt-details"></dl>
+
+          <div class="sr-verify-banner" id="sr-verify-banner" role="status" aria-live="polite" hidden></div>
+
+          <div class="sr-cta-bar">
+            <a class="sr-btn sr-btn-primary" id="sr-open-verifier" href="../verify/" target="_blank" rel="noopener">Open in Verifier</a>
+            <button type="button" class="sr-btn sr-btn-danger" id="sr-tamper-btn">Simulate 1-Byte Tamper</button>
+            <button type="button" class="sr-btn sr-btn-secondary" id="sr-download-receipt">Download Receipt JSON</button>
+            <button type="button" class="sr-btn sr-btn-secondary" id="sr-copy-pubkey">Copy Public Key</button>
+            <button type="button" class="sr-btn sr-btn-secondary" id="sr-copy-cli">Copy CLI Verify Command</button>
+          </div>
+          <p class="sr-verify-tip">
+            Click <strong>Simulate 1-Byte Tamper</strong> above or open the full Verifier to watch signature verification reject any single-byte edit to the receipt or attached Netool evidence.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <section class="sr-local-box">
+      <h2>Want live local traffic enforcement with your own operator key?</h2>
+      <p>This hosted page runs live policy fetches and sandbox receipts without installation. To govern live agent traffic locally with fail-closed blocking, live session inspection, your own private signing key, and automatic Netool report import from <code>~/Downloads</code>, run ProofVisor in two commands (or run <code>pvctl site-rules --test-proxy docs.stripe.com</code> for an instant CLI check):</p>
+      <div class="sr-code-wrap">
+        <div class="sr-code-head">
+          <span class="sr-code-label">Terminal (macOS / Linux)</span>
+          <button type="button" class="sr-btn sr-btn-ghost sr-btn-xs" id="sr-copy-local-cmd">Copy commands</button>
+        </div>
+        <pre class="sr-code"><code>curl -fsSL https://proofvisor.com/install.sh | sh
+pvctl site-rules</code></pre>
+      </div>
+      <p class="sr-local-links">
+        <a href="guide/">Step-by-Step Reproduction Guide</a>
+        <span>|</span>
+        <a href="../app/#/site-rules">Open in Console</a>
+        <span>|</span>
+        <a href="../demo/">Interactive Demo</a>
+        <span>|</span>
+        <a href="../verify/">Receipt Verifier</a>
+        <span>|</span>
+        <a href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases &amp; Quickstart</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="site-rules.js" defer></script>
+</body>
+</html>

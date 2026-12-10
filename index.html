@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c10">
+  <!--
+    Strict CSP: pure static landing page. No JS, no third-party
+    origins, images/fonts self only, OG image on same host.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; frame-src 'none'">
+  <title>ProofVisor. AI agents you can hand to an auditor</title>
+  <meta name="description" content="ProofVisor sits in front of your AI agent's LLM and tool calls. Point your OpenAI client at it, and every session can end with a signed receipt anyone can verify offline.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="canonical" href="https://proofvisor.com/">
+  <meta property="og:title" content="ProofVisor. AI agents you can hand to an auditor">
+  <meta property="og:description" content="One line of code. Every session recorded, capped, and verifiable.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://proofvisor.com/">
+  <meta property="og:image" content="https://proofvisor.com/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <nav aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><img src="logo.png" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:8px">ProofVisor</a>
+      <div class="nav-links">
+        <a class="nav-hide-mobile" href="#one-line">How it works</a>
+        <a class="nav-hide-mobile" href="site-rules/">Site Rules</a>
+        <a href="demo/">Demo</a>
+        <a href="verify/">Verify</a>
+        <a class="nav-hide-mobile" href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Downloads</a>
+        <a class="nav-cta" href="app/">Open Console</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>AI agents you can hand to an auditor.</h1>
+        <p class="lede">
+          ProofVisor is a lightweight runtime gateway you place in front of your
+          agent&rsquo;s model and tool calls. It enforces spend limits, tool
+          policies, and live website rules, sealing every session into a
+          tamper&#8209;evident receipt anyone can verify offline.
+        </p>
+        <p class="cta-row">
+          <a class="cta primary" href="app/#/signup">Create a workspace</a>
+          <a class="cta" href="demo/">Try Interactive Demo</a>
+        </p>
+        <p class="hero-links">
+          <a href="app/">Sign in</a>
+          <a href="pitch/">&#9654;&#xFE0E; Watch the 30&nbsp;s film</a>
+          <a href="verify/">Verify a receipt</a>
+          <a href="site-rules/">Site Rules &amp; Netool</a>
+        </p>
+        <p class="hero-meta">
+          Linux, macOS &amp; Windows &middot; Self&#8209;hosted gateway or hosted console &middot; Zero SDK lock&#8209;in
+        </p>
+      </div>
+      <aside class="hero-card" aria-label="Verification pipeline summary">
+        <div class="hero-card-head">
+          <p class="hero-card-title">Every agent turn, proved</p>
+          <span class="mock-pill live">No-login demo</span>
+        </div>
+        <div class="hero-proof-strip" aria-label="Sample blocked action">
+          <div class="hero-proof-row">
+            <span class="mock-pill failed">Blocked &middot; HTTP 403</span>
+            <span class="hero-proof-detail"><code>issue_refund($8,400)</code> refused at gateway</span>
+          </div>
+          <div class="hero-proof-row">
+            <span class="mock-pill live">Verified Offline</span>
+            <span class="hero-proof-detail">Signed session receipt sealed &middot; $0 spent</span>
+          </div>
+        </div>
+        <ol class="hero-steps">
+          <li>
+            <span class="hero-step-n">1</span>
+            <div>
+              <strong>Enforce at the gateway</strong>
+              <span>Tool allowlists, spend caps, approval policies, and live site rules (<code>robots.txt</code>, <code>llms.txt</code>).</span>
+            </div>
+          </li>
+          <li>
+            <span class="hero-step-n">2</span>
+            <div>
+              <strong>Seal every session</strong>
+              <span>Tamper&#8209;evident session records cryptographically signed with your own operator key.</span>
+            </div>
+          </li>
+          <li>
+            <span class="hero-step-n">3</span>
+            <div>
+              <strong>Verify offline, zero lock&#8209;in</strong>
+              <span>Check locally with <code>pvctl receipt-verify</code> or directly in the browser at <a href="verify/">/verify/</a>.</span>
+            </div>
+          </li>
+        </ol>
+        <div class="hero-card-actions">
+          <a href="demo/">Explore live demo &rarr;</a>
+          <a href="verify/">Verify a receipt &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="one-line">
+      <div class="wrap two-col">
+        <div>
+          <p class="section-kicker">Point your existing client at it</p>
+          <h2>Drop-in HTTP gateway. No SDK required.</h2>
+          <p>
+            ProofVisor sits in front of your model and tool traffic over plain
+            HTTP. Change the base URL your client points at, and nothing else in
+            your application needs to change.
+          </p>
+          <p class="muted">
+            Works with OpenAI, Anthropic, Google Gemini, Azure OpenAI, Ollama,
+            LM&nbsp;Studio, vLLM, LiteLLM, and any OpenAI&#8209;compatible
+            endpoint. Keep your existing prompts, frameworks, and agent code.
+          </p>
+        </div>
+        <div>
+<pre class="code-diff" tabindex="0" role="region" aria-label="Python code example"><code><span class="diff-header">python</span>
+  from openai import OpenAI
+
+  client = OpenAI(
+      api_key=os.environ["OPENAI_API_KEY"],
+<span class="diff-add">+     base_url="http://127.0.0.1:8484/v1",</span>
+  )
+
+  client.chat.completions.create(
+      model="gpt-4o-mini",
+      messages=[
+          {"role": "user", "content": "hello"}
+      ],
+  )</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="what-you-get" class="alt">
+      <div class="wrap">
+        <p class="section-kicker">What you get</p>
+        <h2>Runtime enforcement and offline-verifiable proof.</h2>
+
+        <div class="feature">
+          <div class="feature-copy">
+            <h3>A signed record of every session</h3>
+            <p>
+              When an agent&rsquo;s session finishes, whether that&rsquo;s a single
+              completion or a 40&#8209;step tool&#8209;using run, ProofVisor produces
+              a cryptographically signed receipt summarizing the session: every
+              recorded event, token and spend totals, and how many tool calls
+              were allowed versus blocked.
+            </p>
+            <p>
+              Verification takes a single <code>pvctl receipt-verify</code> call
+              with your trusted public key. Auditors and customers do not need
+              to trust ProofVisor servers to trust the receipt; they only need
+              your public key.
+            </p>
+            <p class="muted">
+              The browser verifier at <a href="verify/">/verify/</a> checks
+              signatures and integrity locally inside the tab. Verify links
+              shared from the console also check against the key pinned for that
+              deployment.
+            </p>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-window" role="region" aria-label="Signed session receipt summary">
+              <header class="mock-window-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="mock-url">Session Receipt</span>
+              </header>
+              <div class="mock-body">
+                <div class="summary-head">
+                  <p class="summary-title">triage&#8209;bot &middot; Completed session</p>
+                  <span class="mock-pill live">Signature Verified</span>
+                </div>
+                <dl class="summary-kv">
+                  <dt>Session</dt>
+                  <dd>Aug 14, 21:07 UTC &middot; 47 recorded events</dd>
+                  <dt>Tool calls</dt>
+                  <dd><span class="mock-ok">7 allowed</span> &middot; <span class="mock-fail">1 blocked</span></dd>
+                  <dt>Usage</dt>
+                  <dd>16,227 tokens &middot; $0.08 LLM spend</dd>
+                  <dt>Stop reason</dt>
+                  <dd>Budget limit enforced</dd>
+                  <dt>Verification</dt>
+                  <dd>Offline cryptographic proof &middot; Tamper&#8209;evident</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-copy">
+            <h3>Hard limits, refused at the door</h3>
+            <p>
+              That blocked action in the receipt was a tool call that exceeded
+              the session&rsquo;s spending policy. ProofVisor stopped the call
+              with an HTTP&nbsp;403 before it reached the downstream service.
+              The action never executed and no funds moved.
+            </p>
+            <p>
+              Set caps on total tool calls, per&#8209;tool frequency, action
+              payouts, and token usage. Enable loop protection to stop runaway
+              retries before they burn through your budget.
+            </p>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-window" role="region" aria-label="Blocked tool call policy decision">
+              <header class="mock-window-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="mock-url">Policy Gate</span>
+              </header>
+              <div class="mock-body">
+                <div class="summary-head">
+                  <p class="summary-title">Outbound tool call intercepted</p>
+                  <span class="mock-pill failed">Blocked &middot; HTTP 403</span>
+                </div>
+                <dl class="summary-kv">
+                  <dt>Requested action</dt>
+                  <dd>Create vendor payout ($8,400.00)</dd>
+                  <dt>Matched policy</dt>
+                  <dd>Per&#8209;session payout cap ($50.00 max)</dd>
+                  <dt>Upstream impact</dt>
+                  <dd>None &middot; blocked before external call</dd>
+                  <dt>Audit record</dt>
+                  <dd>Captured in session timeline &amp; final receipt</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-copy">
+            <h3>Evidence you can send anywhere</h3>
+            <p>
+              Every session produces portable, structured audit records and a
+              signed receipt that fit cleanly into existing security and
+              compliance workflows. Keep everything on your own infrastructure
+              with zero vendor lock&#8209;in.
+            </p>
+            <p>
+              Archive artifacts to cloud object storage, forward events to your
+              SIEM, hand them directly to a customer&rsquo;s evidence locker, or
+              retain them for multi&#8209;year regulatory audits. The daemon
+              never phones home; syncing to the hosted console is always an
+              explicit opt&#8209;in step.
+            </p>
+          </div>
+          <div class="feature-visual">
+            <div class="mock-window" role="region" aria-label="Portable evidence outputs">
+              <header class="mock-window-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="mock-url">Evidence Export</span>
+              </header>
+              <div class="mock-body">
+                <div class="summary-head">
+                  <p class="summary-title">Self&#8209;contained audit artifacts</p>
+                  <span class="mock-pill closed">Portable</span>
+                </div>
+                <dl class="summary-kv">
+                  <dt>Event stream</dt>
+                  <dd>Structured JSON ready for your SIEM</dd>
+                  <dt>Session receipt</dt>
+                  <dd>Cryptographically signed proof for auditors</dd>
+                  <dt>Offline verification</dt>
+                  <dd>Checked locally via CLI or browser</dd>
+                  <dt>Retention</dt>
+                  <dd>Local disk, object storage, or opt&#8209;in console</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="wrap two-col two-col-flip">
+        <div>
+          <p class="section-kicker">See what&rsquo;s happening</p>
+          <h2>Real-time visibility for every agent you deploy.</h2>
+          <p>
+            Every ProofVisor gateway ships with a built&#8209;in local operator
+            console so you can watch active sessions in real time: token usage,
+            spend, which tools were called, which actions were blocked, and why
+            a session stopped.
+          </p>
+          <p>
+            Run it locally with zero extra services to manage, or connect
+            multiple gateways to the hosted control plane for fleet&#8209;wide
+            governance, role&#8209;based access, and centralized audit history.
+          </p>
+          <p class="muted">
+            Ready to try it? Create a workspace in the
+            <a href="app/">hosted console</a>, explore the
+            <a href="demo/">interactive demo</a> with zero login, or watch the
+            <a href="pitch/">30&#8209;second walkthrough</a>.
+          </p>
+          <ul class="check-list">
+            <li>Live session table with spend, tokens, tool&nbsp;calls, and stop reasons</li>
+            <li>Inspect and verify any session&rsquo;s signed receipt in one click</li>
+            <li>Filter by active, sealed, or policy&#8209;blocked sessions</li>
+            <li>Works locally out of the box or across your fleet in the hosted console</li>
+          </ul>
+        </div>
+        <aside class="dashboard-preview" aria-label="Dashboard preview">
+          <div class="mock-window">
+            <header class="mock-window-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="mock-url">ProofVisor Console &middot; Live Sessions</span>
+            </header>
+            <div class="mock-body">
+              <div class="mock-stats">
+                <div class="mock-stat">
+                  <p class="mock-stat-label">Sessions</p>
+                  <p class="mock-stat-value">10</p>
+                  <p class="mock-stat-sub">6 live &middot; 3 sealed &middot; 1 blocked</p>
+                </div>
+                <div class="mock-stat">
+                  <p class="mock-stat-label">Cost today</p>
+                  <p class="mock-stat-value">$2.84</p>
+                  <p class="mock-stat-sub">under $50 payout cap</p>
+                </div>
+                <div class="mock-stat">
+                  <p class="mock-stat-label">Tool calls</p>
+                  <p class="mock-stat-value">1,412</p>
+                  <p class="mock-stat-sub">
+                    <span class="mock-ok">1,406</span> allowed &middot;
+                    <span class="mock-fail">6</span> blocked
+                  </p>
+                </div>
+              </div>
+              <table class="mock-table">
+                <tr>
+                  <td><span class="mock-sid">coding&#8209;assistant</span></td>
+                  <td><span class="mock-pill live">Live</span></td>
+                  <td class="right">$0.42</td>
+                  <td class="right">312 in&nbsp;/&nbsp;188 out</td>
+                </tr>
+                <tr>
+                  <td><span class="mock-sid">docs&#8209;agent</span></td>
+                  <td><span class="mock-pill live">Live</span></td>
+                  <td class="right">$0.08</td>
+                  <td class="right">40 in&nbsp;/&nbsp;65 out</td>
+                </tr>
+                <tr>
+                  <td><span class="mock-sid">triage&#8209;bot</span></td>
+                  <td><span class="mock-pill closed">Sealed</span></td>
+                  <td class="right">$1.20</td>
+                  <td class="right">918 in&nbsp;/&nbsp;701 out</td>
+                </tr>
+                <tr>
+                  <td><span class="mock-sid">analytics&#8209;copilot</span></td>
+                  <td><span class="mock-pill failed">Blocked</span></td>
+                  <td class="right">$0.00</td>
+                  <td class="right">payout cap</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="when" class="alt">
+      <div class="wrap">
+        <p class="section-kicker">Operational scenarios</p>
+        <h2>Where runtime receipts matter most.</h2>
+        <div class="scenarios">
+          <article>
+            <h3>The 3 AM cost spike</h3>
+            <p>
+              An agent gets caught retrying a failing task or attempts a
+              high&#8209;value action outside policy. Runtime budgets, payout
+              caps, and loop protection refuse the call before it executes and
+              record the exact stop reason in the session receipt.
+            </p>
+          </article>
+          <article>
+            <h3>The compliance audit</h3>
+            <p>
+              An auditor asks which systems and customer records an agent
+              touched last quarter. Hand over the captured session timeline, its
+              signed receipts, and your public key so every action can be
+              independently verified offline.
+            </p>
+          </article>
+          <article>
+            <h3>The customer guarantee</h3>
+            <p>
+              An enterprise customer wants proof that your agent only used
+              approved models, tools, and website permissions. Share a signed
+              receipt they can verify locally in seconds without needing access
+              to your console or infrastructure.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="try-it">
+      <div class="wrap two-col">
+        <div>
+          <p class="section-kicker">Get started</p>
+          <h2>60 seconds from install to verified traffic.</h2>
+          <p>
+            One command installs the prebuilt binary for Linux or macOS and
+            verifies its checksum. Run <code>pvctl</code> to choose your model
+            provider, set initial safety limits, and start the local gateway.
+          </p>
+          <p>
+            Point your AI client at the local gateway URL as if it were the
+            model provider. No SDKs or code rewrites required.
+          </p>
+        </div>
+        <div>
+<pre class="code-shell" tabindex="0" role="region" aria-label="Shell output example"><code><span class="prompt">$</span> curl -fsSL https://proofvisor.com/install.sh | sh
+<span class="prompt">$</span> pvctl
+
+  ProofVisor setup &middot; interactive configuration
+  Provider:  <span class="in">OpenAI</span> <span class="c">(Anthropic, Gemini, local)</span>
+  API key:   <span class="in">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span> <span class="c">(saved locally)</span>
+  Policy:    <span class="in">$50 payout cap &middot; loop guard on</span>
+
+  &check; Gateway running at http://127.0.0.1:8484
+  &check; Base URL: http://127.0.0.1:8484/v1
+  &check; Signed receipts enabled</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="under-hood" class="alt">
+      <div class="wrap">
+        <p class="section-kicker">Enterprise ready</p>
+        <h2>Built for production operations.</h2>
+        <p class="lede lede-secondary">
+          ProofVisor ships as a lightweight native binary. The daemon never
+          phones home and needs no hosted service: you keep your keys and
+          evidence inside your own perimeter. Syncing to the hosted console is
+          always opt&#8209;in.
+        </p>
+        <div class="tech-grid">
+          <div>
+            <h3>Deploy anywhere</h3>
+            <p>
+              Run as a standalone binary on developer laptops, virtual machines,
+              containers, or Kubernetes clusters without changing how your
+              agents are built.
+            </p>
+          </div>
+          <div>
+            <h3>Local&#8209;first security</h3>
+            <p>
+              Provider credentials and signing keys stay on your infrastructure.
+              Enforce policies inline before sensitive requests or funds leave
+              your environment.
+            </p>
+          </div>
+          <div>
+            <h3>Fits your existing stack</h3>
+            <p>
+              Export structured session timelines and signed receipts straight
+              into your existing SIEM, data lake, or compliance archive without
+              custom glue code.
+            </p>
+          </div>
+          <div>
+            <h3>Independent verification</h3>
+            <p>
+              Auditors and customers can verify receipts offline using the CLI
+              or browser verifier without contacting ProofVisor servers or
+              exposing private prompts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="read-more">
+      <div class="wrap">
+        <p class="section-kicker">Resources</p>
+        <h2>Everything you need to run and verify ProofVisor.</h2>
+        <ul class="link-columns">
+          <li><a href="app/">Hosted Console</a>. Multi&#8209;tenant control plane for deployments, policies, sessions, and team evidence.</li>
+          <li><a href="demo/">Interactive Demo</a>. Explore the live console experience with simulated agent traffic and zero login required.</li>
+          <li><a href="site-rules/">Site Rules &amp; Netool Playground</a>. Scan a domain or drop a Netool report, test governed actions, and seal a receipt in your browser.</li>
+          <li><a href="site-rules/guide/">Netool + ProofVisor Reproduction Guide</a>. Complete walkthrough covering the browser playground, 2-command local MCP gateway, automatic <code>~/Downloads</code> watcher, Playwright MCP, and offline verification.</li>
+          <li><a href="verify/">Offline Receipt Verifier</a>. Drop any ProofVisor receipt and verify its signature locally in your browser.</li>
+          <li><a href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases &amp; Downloads</a>. Prebuilt binaries for Linux, macOS, and Windows with SHA&#8209;256 checksums.</li>
+          <li><a href="PLATFORMS.md">Supported Platforms</a>. Prebuilt binary targets and cross&#8209;platform receipt portability.</li>
+          <li><a href="https://github.com/ProofVisorAI/proofvisor-releases/blob/main/README.md">Quickstart Guide</a>. One&#8209;line install, site rules check, and offline CLI verification.</li>
+          <li><a href="https://github.com/ProofVisorAI/proofvisor-releases/blob/main/SECURITY.md">Security Policy</a>. Coordinated vulnerability disclosure and release verification instructions.</li>
+          <li><a href="pitch/">Product Walkthrough</a>. 30&#8209;second overview and full console walkthrough video.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>
+        <a href="app/">Console</a> &middot;
+        <a href="demo/">Demo</a> &middot;
+        <a href="pitch/">Walkthrough</a> &middot;
+        <a href="site-rules/">Site Rules</a> &middot;
+        <a href="verify/">Verifier</a> &middot;
+        <a href="https://netyon.co.il/netool/" target="_blank" rel="noopener noreferrer">Netool</a> &middot;
+        <a href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases</a> &middot;
+        <a href="https://github.com/ProofVisorAI/proofvisor-releases/blob/main/LICENSE">License</a> &middot;
+        <a href="legal/privacy.html">Privacy</a> &middot;
+        <a href="legal/terms.html">Terms</a> &middot;
+        <a href="https://github.com/ProofVisorAI/proofvisor-releases/security/advisories/new">Report a vulnerability</a>
+      </p>
+      <p class="muted">
+        ProofVisor &middot; Prebuilt binaries with SHA&#8209;256 checksums and offline cryptographic receipt verification.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

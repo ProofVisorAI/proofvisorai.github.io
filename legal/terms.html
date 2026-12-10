@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+
+<meta charset="utf-8">
+<title>Terms of Service · ProofVisor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../style.css">
+<style>
+  main { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; line-height: 1.6; }
+  main h1 { font-size: 1.75rem; }
+  main h2 { font-size: 1.2rem; margin-top: 2rem; }
+  main .draft { background: #fff8e1; border: 1px solid #f0d178; padding: 0.75rem 1rem; border-radius: 8px; color: #6d4b00; font-size: 0.9rem; }
+  main a { color: #0a58ff; }
+  @media (prefers-color-scheme: dark) { main a { color: #7db4ff; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="draft">
+    <strong>Draft (not yet reviewed by counsel).</strong>
+    Before formal commercial agreements this draft must be replaced by counsel-reviewed copy.
+  </p>
+
+  <h1>Terms of service</h1>
+  <p>Last updated: 2026-12-09.</p>
+
+  <p>By signing up for ProofVisor (the "Service"), you agree to
+  these terms. If you don't agree, don't sign up.</p>
+
+  <h2>1. The service</h2>
+  <p>ProofVisor is a policy enforcement and signed-receipt layer for AI
+  agents. You install the gateway in your infrastructure to enforce the
+  guardrails you configure. When you opt in to console sync, it uploads
+  session summaries, recorded event bodies, and signed receipts to the hosted
+  control plane at <a href="https://api.proofvisor.com">api.proofvisor.com</a>.</p>
+
+  <h2>2. Your data</h2>
+  <p>We store the session evidence uploaded to the hosted API. Along with
+  summaries and receipt signatures, this can include prompts, completions,
+  tool arguments, and tool results after your configured redaction runs.
+  Redaction is not a guarantee that every sensitive value has been removed.
+  See the <a href="privacy.html">privacy policy</a> for the data flow.
+  Passwords are stored using modern cryptographic hashing; hosted traffic
+  uses TLS and stored data is encrypted at rest.</p>
+
+  <p>An organization owner can export all of the organization&rsquo;s data
+  at any time with Settings → General → &ldquo;Download my data&rdquo;. An
+  owner who is the organization&rsquo;s only member can delete it with
+  Settings → General → &ldquo;Delete organization &amp; account&rdquo;
+  (&ldquo;Delete this workspace&rdquo; if you belong to other
+  organizations), which triggers a cascade delete of every deployment,
+  session, event, and receipt in your organization.</p>
+
+  <h2>3. Acceptable use</h2>
+  <p>Don't use the service to enforce policies on illegal content,
+  spam, or copyright-infringing material. Don't try to break into other
+  tenants' data. Don't try to make the service unavailable to others
+  (i.e., no DoS).</p>
+
+  <h2>4. Uptime</h2>
+  <p>We do not yet offer contractual uptime guarantees on self-serve plans.
+  Enterprise SLAs are negotiated separately.</p>
+
+  <h2>5. Fees</h2>
+  <p>The Free plan is free to use. Paid tiers, when enabled, are billed
+  according to the plan selected in Settings → Billing or an Enterprise
+  agreement.</p>
+
+  <h2>6. Termination</h2>
+  <p>You can delete your account at any time. We can suspend an
+  account that violates §3 with reasonable notice, except for
+  incidents that require immediate action (security).</p>
+
+  <h2>7. Limitation of liability</h2>
+  <p>The service is provided "as is." We're not liable for
+  indirect damages. This is the standard limitation you'd expect from
+  a startup SaaS.</p>
+
+  <h2>8. Governing law</h2>
+  <p>These terms are governed by the laws of France. Any disputes go to
+  the courts of Paris.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions? <a href="https://github.com/ProofVisorAI/proofvisor-releases/issues/new">open a GitHub issue</a>.
+  Security disclosures: <a href="https://github.com/ProofVisorAI/proofvisor-releases/security/advisories/new">a private GitHub security advisory</a>
+  or see our <a href="../.well-known/security.txt">security.txt</a>.</p>
+</main>
+</body>
+</html>

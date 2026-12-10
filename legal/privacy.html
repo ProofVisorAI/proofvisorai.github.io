@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+
+<meta charset="utf-8">
+<title>Privacy Policy · ProofVisor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../style.css">
+<style>
+  main { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; line-height: 1.6; }
+  main h1 { font-size: 1.75rem; }
+  main h2 { font-size: 1.2rem; margin-top: 2rem; }
+  main .draft { background: #fff8e1; border: 1px solid #f0d178; padding: 0.75rem 1rem; border-radius: 8px; color: #6d4b00; font-size: 0.9rem; }
+  main a { color: #0a58ff; }
+  @media (prefers-color-scheme: dark) { main a { color: #7db4ff; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="draft">
+    <strong>Draft (not yet reviewed by counsel).</strong>
+    Before formal commercial agreements this draft must be replaced by counsel-reviewed copy.
+  </p>
+
+  <h1>Privacy policy</h1>
+  <p>Last updated: 2026-12-09.</p>
+
+  <h2>1. What we collect</h2>
+  <ul>
+    <li><strong>Account:</strong> email address, display name, securely hashed password, and organization name. If you sign in with Google, SAML, or OIDC, we store the name and email address provided by your identity provider. If you register a passkey, we store its public key and credential identifier.</li>
+    <li><strong>Audit log:</strong> each recorded administrative action in your organization, along with the IP address and browser user agent of the person who performed it.</li>
+    <li><strong>Session evidence:</strong> when you enable console sync, the gateway uploads session summaries, recorded event bodies, and signed receipts after your configured redaction runs. The hosted console stores uploaded records and restricts access by role.</li>
+    <li><strong>Service logs:</strong> operational request metadata (method, status, latency, IP address, and request identifier). Passwords, session tokens, and reset tokens are excluded from logs.</li>
+    <li><strong>Uptime metrics:</strong> aggregate service health counts and latency metrics with no per-user tracking.</li>
+  </ul>
+
+  <h2>2. What stays local unless you enable export</h2>
+  <p>The gateway can run without the hosted console. Its local audit files
+  stay in your infrastructure unless you explicitly enable console sync or
+  another export. Redaction removes configured patterns and fields; it does
+  not guarantee that all personal or confidential information is removed.
+  Review captured evidence before enabling uploads.</p>
+  <p>Model and tool requests continue going to the providers you configure.
+  Optional external evaluation services only receive data if you explicitly
+  opt in and configure them.</p>
+
+  <h2>3. How we store it</h2>
+  <p>Data is encrypted in transit (TLS 1.2+) and encrypted at rest by our
+  managed cloud database providers. Passwords are stored using modern,
+  memory-hard cryptographic hashing.</p>
+
+  <h2>4. Who we share it with</h2>
+  <p>We do not sell your data or share it with third parties except service
+  providers needed to operate the hosted console or when legally required:</p>
+  <ul>
+    <li><strong>Cloud infrastructure &amp; managed database providers</strong> — hosting, storage, and encrypted backups for the hosted API and console data.</li>
+    <li><strong>Identity providers</strong> — when you choose to sign in via Google, SAML, or OIDC, your provider verifies your identity and shares your name and email address with us.</li>
+    <li><strong>Transactional email provider</strong> — delivering sign-up confirmations, password resets, and team invitations.</li>
+    <li><strong>Static web &amp; CDN hosting</strong> — serving the public website and console application assets.</li>
+  </ul>
+
+  <h2>5. Your rights (GDPR + CCPA baseline)</h2>
+  <ul>
+    <li><strong>Export:</strong> organization owners can export all organization data at any time from Settings &rarr; General &rarr; &ldquo;Download my data&rdquo;.</li>
+    <li><strong>Delete:</strong> organization owners can permanently delete their workspace and account from Settings &rarr; General &rarr; &ldquo;Delete organization &amp; account&rdquo;.</li>
+    <li><strong>Access &amp; rectify:</strong> account and workspace settings can be edited in the console. Recorded audit events and signed receipts are immutable and cannot be altered through settings.</li>
+    <li><strong>Object &amp; restrict:</strong> email hello@proofvisor.com for anything you cannot do in-app.</li>
+  </ul>
+
+  <h2>6. Cookies</h2>
+  <p>We use only strictly necessary, first-party cookies (<code>HttpOnly</code>,
+  <code>SameSite=Lax</code>, <code>Secure</code> in production) to maintain
+  authenticated sessions and complete sign-in flows (including SSO, passkeys,
+  and multi-factor verification). We do not use advertising cookies,
+  third-party trackers, or analytics beacons.</p>
+
+  <h2>7. Data retention</h2>
+  <p>By default, sessions with their events and receipts are deleted
+  after 90 days, audit-log entries after 365 days, and webhook delivery
+  records after 30 days. Organization owners and admins can adjust session
+  and audit-log retention windows in settings. Account data is kept until
+  you delete the account, which triggers immediate deletion across your
+  workspace. Encrypted disaster-recovery backups expire automatically on a
+  rolling 30-day cycle.</p>
+
+  <h2>8. Children</h2>
+  <p>Not for anyone under 16.</p>
+
+  <h2>9. Contact</h2>
+  <p>Data protection questions or requests:
+  <a href="https://github.com/ProofVisorAI/proofvisor-releases/issues/new?title=Privacy%20question">open a GitHub issue</a>.
+  Security: <a href="../.well-known/security.txt">security.txt</a>.</p>
+</main>
+</body>
+</html>

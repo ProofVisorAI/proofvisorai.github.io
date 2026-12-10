@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c10">
+  <!--
+    Strict CSP: no inline scripts, no third-party origins. Web Crypto
+    Ed25519 runs against 'self'-served JS + a same-origin JSON fetch
+    for the sample receipt. Any pasted JSON is verified locally.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.proofvisor.com; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; object-src 'none'; frame-src 'none'">
+  <title>Verify a receipt. ProofVisor</title>
+  <meta name="description" content="Drop a ProofVisor session receipt into your browser. Its cryptographic signature verifies right here, offline, against the receipt's public key. No account, no upload.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="verify.css">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <meta property="og:title" content="Verify a ProofVisor receipt in your browser">
+  <meta property="og:description" content="Drop a receipt JSON in your browser. Local cryptographic signature checks. No account or receipt upload.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://proofvisor.com/verify/">
+  <meta property="og:image" content="https://proofvisor.com/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verify a ProofVisor receipt in your browser">
+  <meta name="twitter:description" content="Drop a receipt JSON in your browser. Check its signature locally without an account.">
+  <meta name="twitter:image" content="https://proofvisor.com/social-preview.png">
+</head>
+<body class="verify-page">
+
+  <nav aria-label="Primary">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../"><img src="../logo.png" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:8px">ProofVisor</a>
+      <div class="nav-links">
+        <a class="nav-hide-mobile" href="../">Home</a>
+        <a href="../demo/">Demo</a>
+        <a href="../site-rules/">Site Rules</a>
+        <a class="nav-hide-mobile" href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases</a>
+        <a class="nav-cta" href="../app/">Console</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="verify-shell">
+    <section class="verify-hero">
+      <p class="eyebrow">Receipt verifier</p>
+      <h1>Verify a session receipt</h1>
+      <p class="lead">
+        Drop the receipt a ProofVisor session ended with. Your browser checks
+        its cryptographic signature against the public key inside it. Nothing is
+        uploaded and no account is needed.
+      </p>
+      <p class="network-note">The page loads a public key list. A console share link also checks the deployment&rsquo;s pinned key online; the receipt itself stays in your browser.</p>
+      <ul class="trust-strip" role="list" aria-label="What happens to your file">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.5 8 9.6 4.6-1.1 8-5.2 8-9.6V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>Local check</b> Signature verification runs locally in this tab.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 8 8 5 8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 3 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span><b>Nothing sent</b> The receipt never leaves your computer.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>No account</b> Use your receipt or try the sample.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="verify-panel" aria-labelledby="dropHead">
+      <div class="drop" id="drop" aria-label="Drop a receipt file here">
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 22v12m0-12-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 id="dropHead">Drop a receipt JSON here</h2>
+        <p class="drop-hint">Drag a <code>.json</code> file here, paste JSON with <span class="nowrap"><kbd>&#8984;V</kbd> / <kbd>Ctrl+V</kbd></span>, or choose a file.</p>
+        <input type="file" id="fileInput" accept="application/json,.json" hidden>
+        <button type="button" class="browse" id="browseBtn" disabled>Choose a file</button>
+      </div>
+
+      <div class="verify-options">
+        <label class="key-pin-label" for="expectedKeyInput">
+          <span>Expected public key (optional, from <code class="nowrap">pvctl pubkey</code>)</span>
+          <input type="text" id="expectedKeyInput" class="key-pin-input" placeholder="Paste your deployment's public key to verify authorship" autocomplete="off" spellcheck="false">
+        </label>
+
+        <details class="paste-box">
+          <summary>Or paste receipt JSON directly</summary>
+          <div class="paste-box-body">
+            <label class="sr-only" for="pasteInput">Receipt JSON</label>
+            <textarea id="pasteInput" rows="5" placeholder='Paste a ProofVisor receipt JSON object here...' spellcheck="false"></textarea>
+            <div class="paste-box-actions">
+              <button type="button" class="verify-paste-btn" id="verifyPasteBtn" disabled>Verify pasted JSON</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="example-row">
+        <span class="example-label">No receipt at hand?</span>
+        <button type="button" class="link" id="loadExample" disabled>Try the sample receipt</button>.
+        <span class="example-after">Flip one byte afterward to see tamper detection in action.</span>
+      </div>
+
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="how" aria-labelledby="howHead">
+      <h3 id="howHead">Verification contract</h3>
+      <div class="proves">
+        <div class="proves-col proves-yes">
+          <h4>What a verified signature proves</h4>
+          <ul>
+            <li>The signed receipt payload is byte for byte identical to what the gateway sealed.</li>
+            <li>Every included policy check, site-rule decision, and approval record inside the receipt is intact and untampered.</li>
+            <li>When matched against a listed trust anchor, a console deployment pin, or your expected public key, authorship is cryptographically bound to that key.</li>
+          </ul>
+        </div>
+        <div class="proves-col proves-no">
+          <h4>What it does not prove</h4>
+          <ul>
+            <li>A sample or demo receipt is never production evidence. Its signing key is public.</li>
+            <li>An unanchored embedded key proves internal consistency only. Supply the deployment's expected public key above (or via <code>pvctl receipt-verify --public-key-hex</code>) to confirm who signed it.</li>
+            <li>A receipt attests what the gateway enforced and sealed, not the external business intent of the prompt.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="cli">
+        Independent offline CLI verifier:
+        <code>pvctl receipt-verify --public-key-hex &lt;key&gt; receipt.json</code>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>
+        <a href="../">Home</a> &middot;
+        <a href="../app/">Console</a> &middot;
+        <a href="../demo/">Demo</a> &middot;
+        <a href="../site-rules/">Site Rules</a> &middot;
+        <a href="https://netyon.co.il/netool/" target="_blank" rel="noopener noreferrer">Netool</a> &middot;
+        <a href="https://github.com/ProofVisorAI/proofvisor-releases/releases">Releases</a> &middot;
+        <a href="../legal/privacy.html">Privacy</a> &middot;
+        <a href="../legal/terms.html">Terms</a>
+      </p>
+      <p class="muted">Licensed under Apache 2.0. Both the browser verifier and <code>pvctl</code> CLI verify receipts offline.</p>
+    </div>
+  </footer>
+
+  <script src="verify.js"></script>
+
+</body>
+</html>

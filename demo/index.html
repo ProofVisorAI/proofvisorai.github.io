@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0c" />
+  <!--
+    Strict CSP: no inline scripts (extracted to config.js + crash-guard.js),
+    no third-party origins, connect-src limited to self + ProofVisor public
+    endpoints (for the optional Site Rules scanner).
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.proofvisor.com; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'" />
+  <title>ProofVisor · Interactive Demo</title>
+  <meta name="description" content="Explore the ProofVisor console with zero login required. Inspect blocked agent tool calls, simulate attacks, edit policies, and verify signed session receipts in your browser." />
+  <link rel="canonical" href="https://proofvisor.com/demo/" />
+  <meta property="og:title" content="ProofVisor · Interactive Demo" />
+  <meta property="og:description" content="Explore the ProofVisor console with zero login required. Inspect blocked tool calls, simulate attacks, and verify cryptographically signed session receipts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://proofvisor.com/demo/" />
+  <meta property="og:image" content="https://proofvisor.com/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ProofVisor · Interactive Demo" />
+  <meta name="twitter:description" content="Explore the ProofVisor console with zero login required. Inspect blocked tool calls, simulate attacks, and verify signed session receipts." />
+  <meta name="twitter:image" content="https://proofvisor.com/social-preview.png" />
+
+  <link rel="icon" type="image/png" href="../logo.png" />
+
+  <link rel="stylesheet" href="../app/styles.css" />
+</head>
+<body>
+  <script src="config.js"></script>
+
+  <div id="app"></div>
+
+  <noscript>
+    <div style="max-width: 640px; margin: 80px auto; font: 14px/1.5 sans-serif;">
+      <h1>JavaScript required</h1>
+      <p>The ProofVisor interactive demo is a client-side application. Please enable JavaScript to continue, or open the <a href="../app/">hosted console</a>.</p>
+    </div>
+  </noscript>
+
+  <script src="../app/crash-guard.js"></script>
+  <script src="../app/datasource.js"></script>
+  <script src="datasource.js"></script>
+  <script src="../app/app.js"></script>
+  <script src="../app/tour.js" defer></script>
+</body>
+</html>
